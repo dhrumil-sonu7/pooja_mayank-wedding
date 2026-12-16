@@ -114,42 +114,58 @@ function AppContent() {
       if (!listenersAttached) return;
       listenersAttached = false;
       window.removeEventListener('pointerdown', handleFirstInteraction, true);
+      window.removeEventListener('touchend', handleFirstInteraction, true);
       window.removeEventListener('click', handleFirstInteraction, true);
       window.removeEventListener('keydown', handleFirstInteraction, true);
     };
 
     const tryStartAudio = async () => {
-      if (cancelled || userMutedRef.current || musicPlayingRef.current) return false;
+      if (cancelled || userMutedRef.current) return false;
+      if (musicPlayingRef.current) {
+        controller.ensureTracksPrimed?.();
+        if (controller.areTracksPrimed?.()) {
+          removeGestureListeners();
+        }
+        return true;
+      }
       const ok = await controller.play();
       if (!cancelled && ok) {
         musicPlayingRef.current = true;
         setMusicPlaying(true);
-        removeGestureListeners();
+        if (controller.areTracksPrimed?.()) {
+          removeGestureListeners();
+        }
       }
       return ok;
     };
 
     function handleFirstInteraction(e) {
-      if (userMutedRef.current || musicPlayingRef.current) {
+      if (userMutedRef.current) {
         removeGestureListeners();
         return;
       }
       if (e?.target?.closest?.('[data-testid="shehnai-audio-toggle"]')) {
         return;
       }
+      if (musicPlayingRef.current) {
+        controller.ensureTracksPrimed?.();
+        if (controller.areTracksPrimed?.()) {
+          removeGestureListeners();
+        }
+        return;
+      }
       tryStartAudio();
     }
 
     // Attempt immediate playback from the Guest Gate; if browser blocks autoplay before user interaction,
-    // start smoothly on the very first touch/click/keypress anywhere on the page.
-    tryStartAudio().then((ok) => {
-      if (!cancelled && !ok && !userMutedRef.current) {
-        listenersAttached = true;
-        window.addEventListener('pointerdown', handleFirstInteraction, { capture: true, passive: true });
-        window.addEventListener('click', handleFirstInteraction, { capture: true, passive: true });
-        window.addEventListener('keydown', handleFirstInteraction, { capture: true, passive: true });
-      }
-    });
+    // start smoothly on the very first touch/click/keypress anywhere on the page, and ensure both tracks are primed.
+    listenersAttached = true;
+    window.addEventListener('pointerdown', handleFirstInteraction, { capture: true, passive: true });
+    window.addEventListener('touchend', handleFirstInteraction, { capture: true, passive: true });
+    window.addEventListener('click', handleFirstInteraction, { capture: true, passive: true });
+    window.addEventListener('keydown', handleFirstInteraction, { capture: true, passive: true });
+
+    tryStartAudio();
 
     return () => {
       cancelled = true;
@@ -239,9 +255,9 @@ function AppContent() {
       }
 
       const vh = window.innerHeight || 800;
-      const enteredItinerary = scheduleEl.getBoundingClientRect().top <= vh * 0.58;
-      const beforeItineraryEnd = day2El.getBoundingClientRect().bottom >= vh * 0.34;
-      const beforeBlessings = !blessingsEl || blessingsEl.getBoundingClientRect().top > vh * 0.62;
+      const enteredItinerary = scheduleEl.getBoundingClientRect().top <= vh * 0.6;
+      const beforeItineraryEnd = day2El.getBoundingClientRect().bottom >= vh * 0.25;
+      const beforeBlessings = !blessingsEl || blessingsEl.getBoundingClientRect().top > vh * 0.6;
 
       const inItinerary = enteredItinerary && beforeItineraryEnd && beforeBlessings;
       audioRef.current?.setTrack?.(inItinerary ? 'event' : 'main');

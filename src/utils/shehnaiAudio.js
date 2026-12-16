@@ -46,6 +46,7 @@ export function createWeddingAudioController() {
   let eventPrimed = false;
   let activeTrack = 'main'; // 'main' | 'event'
   let isPlaying = false;
+  let pendingRetryTrack = null;
   let fadeRafId = 0;
   let fadeSeq = 0;
 
@@ -61,31 +62,38 @@ export function createWeddingAudioController() {
     }
   };
 
-  const primeElement = (el, alreadyPrimedFlag) => {
-    if (!el || alreadyPrimedFlag || !el.paused) return true;
+  const getTargetElement = (track = activeTrack) => {
+    if (track === 'event' && eventEl) return eventEl;
+    return mainEl;
+  };
+
+  const primeElement = (el, onPrimed) => {
+    if (!el) return;
+    if (!el.paused) {
+      onPrimed();
+      return;
+    }
     const prevMuted = el.muted;
     el.muted = true;
     const p = el.play();
     if (p && typeof p.then === 'function') {
       p.then(() => {
-        // Only reset if the element wasn't actively started while priming
+        onPrimed();
         if (!isPlaying || el !== getTargetElement()) {
           el.pause();
           el.currentTime = 0;
+          el.muted = prevMuted;
+        } else {
+          el.muted = false;
         }
-        el.muted = prevMuted;
       }).catch(() => {
-        el.muted = prevMuted;
+        if (!isPlaying || el !== getTargetElement()) {
+          el.muted = prevMuted;
+        }
       });
     } else {
       el.muted = prevMuted;
     }
-    return true;
-  };
-
-  const getTargetElement = (track = activeTrack) => {
-    if (track === 'event' && eventEl) return eventEl;
-    return mainEl;
   };
 
   const startSynth = async () => {
@@ -189,7 +197,13 @@ export function createWeddingAudioController() {
 
     try {
       await incoming.play();
+      pendingRetryTrack = null;
+      if (nextTrack === 'event') eventPrimed = true;
+      else mainPrimed = true;
     } catch {
+      // Autoplay blocked on unprimed element; keep current audio playing and retry on next gesture
+      pendingRetryTrack = nextTrack;
+      incoming.volume = TARGET_VOLUME;
       return;
     }
 
@@ -223,8 +237,16 @@ export function createWeddingAudioController() {
   return {
     prime() {
       if (mainEl || eventEl) {
-        mainPrimed = primeElement(mainEl, mainPrimed);
-        eventPrimed = primeElement(eventEl, eventPrimed);
+        if (!mainPrimed) {
+          primeElement(mainEl, () => {
+            mainPrimed = true;
+          });
+        }
+        if (!eventPrimed) {
+          primeElement(eventEl, () => {
+            eventPrimed = true;
+          });
+        }
         return;
       }
       const Ctx = window.AudioContext || window.webkitAudioContext;
@@ -236,10 +258,33 @@ export function createWeddingAudioController() {
         audioCtx.resume().catch(() => {});
       }
     },
+    ensureTracksPrimed() {
+      if (eventEl && !eventPrimed) {
+        primeElement(eventEl, () => {
+          eventPrimed = true;
+        });
+      }
+      if (mainEl && !mainPrimed) {
+        primeElement(mainEl, () => {
+          mainPrimed = true;
+        });
+      }
+      if (isPlaying && pendingRetryTrack && pendingRetryTrack === activeTrack) {
+        const retryTrack = pendingRetryTrack;
+        pendingRetryTrack = null;
+        crossfadeTo(retryTrack);
+      }
+    },
+    areTracksPrimed() {
+      const mainOk = !mainEl || mainPrimed;
+      const eventOk = !eventEl || eventPrimed;
+      return mainOk && eventOk && !pendingRetryTrack;
+    },
     setTrack(nextTrack) {
       const normalized = nextTrack === 'event' && eventEl ? 'event' : 'main';
       if (normalized === activeTrack) return;
       activeTrack = normalized;
+      pendingRetryTrack = null;
 
       if (!isPlaying) {
         // Even while muted/paused, reset event track to 0:00 on entry so unmuting inside itinerary starts fresh
@@ -264,17 +309,34 @@ export function createWeddingAudioController() {
           other.pause();
           other.volume = TARGET_VOLUME;
         }
-        // Prime the companion track during the user gesture so scroll-triggered switching works on mobile
-        if (target === mainEl) {
-          eventPrimed = primeElement(eventEl, eventPrimed);
-        } else {
-          mainPrimed = primeElement(mainEl, mainPrimed);
-        }
         target.muted = false;
         target.volume = TARGET_VOLUME;
+        if (target === eventEl) {
+          try {
+            target.currentTime = 0;
+          } catch {
+            // ignore
+          }
+        }
         try {
           await target.play();
           isPlaying = true;
+          pendingRetryTrack = null;
+          if (target === mainEl) {
+            mainPrimed = true;
+            if (!eventPrimed) {
+              primeElement(eventEl, () => {
+                eventPrimed = true;
+              });
+            }
+          } else {
+            eventPrimed = true;
+            if (!mainPrimed) {
+              primeElement(mainEl, () => {
+                mainPrimed = true;
+              });
+            }
+          }
           return true;
         } catch {
           return false;
@@ -286,6 +348,7 @@ export function createWeddingAudioController() {
     },
     pause() {
       isPlaying = false;
+      pendingRetryTrack = null;
       cancelFade();
       if (mainEl) {
         mainEl.pause();
