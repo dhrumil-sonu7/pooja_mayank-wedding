@@ -1,26 +1,92 @@
-// Auto-discover user audio file if added to assets/audio/
+// Auto-discover audio files in assets/audio/
 const audioFiles = import.meta.glob('../../assets/audio/*.{mp3,wav,ogg,m4a}', {
   eager: true,
   import: 'default',
 });
-const customAudioUrl = Object.values(audioFiles)[0] || null;
+
+function resolveAudioTracks() {
+  const entries = Object.entries(audioFiles).map(([filePath, url]) => ({
+    name: filePath.split('/').pop()?.toLowerCase() || '',
+    url,
+  }));
+
+  const eventTrack =
+    entries.find((e) => e.name.includes('event-music') || e.name.includes('event_music'))?.url ||
+    null;
+
+  const mainTrack =
+    entries.find((e) => e.name.includes('wedding-music') || e.name.includes('wedding_music'))?.url ||
+    entries.find((e) => e.url !== eventTrack)?.url ||
+    null;
+
+  return { mainTrack, eventTrack };
+}
+
+const { mainTrack: customMainAudioUrl, eventTrack: customEventAudioUrl } = resolveAudioTracks();
+
+const TARGET_VOLUME = 0.45;
+const CROSSFADE_MS = 450;
 
 // Gentle Raag Bhupali (pentatonic Sa Re Ga Pa Dha) fallback synth if no MP3 is uploaded yet
 const BHUPALI_NOTES = [261.63, 293.66, 329.63, 392.0, 440.0, 523.25, 440.0, 392.0, 329.63, 293.66];
 
+function createAudioElement(url) {
+  if (!url || typeof Audio === 'undefined') return null;
+  const el = new Audio(url);
+  el.loop = true;
+  el.preload = 'auto';
+  el.volume = TARGET_VOLUME;
+  return el;
+}
+
 export function createWeddingAudioController() {
-  let audioEl = null;
+  let mainEl = createAudioElement(customMainAudioUrl);
+  let eventEl = createAudioElement(customEventAudioUrl);
+  let mainPrimed = false;
+  let eventPrimed = false;
+  let activeTrack = 'main'; // 'main' | 'event'
+  let isPlaying = false;
+  let fadeRafId = 0;
+  let fadeSeq = 0;
+
   let audioCtx = null;
   let droneGain = null;
   let noteTimer = null;
   let step = 0;
 
-  if (customAudioUrl && typeof Audio !== 'undefined') {
-    audioEl = new Audio(customAudioUrl);
-    audioEl.loop = true;
-    audioEl.preload = 'auto';
-    audioEl.volume = 0.45;
-  }
+  const cancelFade = () => {
+    if (fadeRafId) {
+      cancelAnimationFrame(fadeRafId);
+      fadeRafId = 0;
+    }
+  };
+
+  const primeElement = (el, alreadyPrimedFlag) => {
+    if (!el || alreadyPrimedFlag || !el.paused) return true;
+    const prevMuted = el.muted;
+    el.muted = true;
+    const p = el.play();
+    if (p && typeof p.then === 'function') {
+      p.then(() => {
+        // Only reset if the element wasn't actively started while priming
+        if (!isPlaying || el !== getTargetElement()) {
+          el.pause();
+          el.currentTime = 0;
+        }
+        el.muted = prevMuted;
+      }).catch(() => {
+        el.muted = prevMuted;
+      });
+    } else {
+      el.muted = prevMuted;
+    }
+    return true;
+  };
+
+  const getTargetElement = (track = activeTrack) => {
+    if (track === 'event' && eventEl) return eventEl;
+    return mainEl;
+  };
 
   const startSynth = async () => {
     const Ctx = window.AudioContext || window.webkitAudioContext;
@@ -65,7 +131,7 @@ export function createWeddingAudioController() {
       droneGain.gain.setTargetAtTime(0.055, audioCtx.currentTime, 0.3);
     }
 
-      if (!noteTimer) {
+    if (!noteTimer) {
       noteTimer = setInterval(() => {
         if (!audioCtx || audioCtx.state !== 'running') return;
         const freq = BHUPALI_NOTES[step % BHUPALI_NOTES.length];
@@ -98,25 +164,67 @@ export function createWeddingAudioController() {
     }
   };
 
+  const crossfadeTo = async (nextTrack) => {
+    const incoming = getTargetElement(nextTrack);
+    const outgoing = nextTrack === 'event' ? mainEl : eventEl;
+
+    if (!incoming || incoming === outgoing) return;
+
+    cancelFade();
+    const seq = ++fadeSeq;
+
+    // Always restart the itinerary event music from 0:00 whenever entering the section
+    if (nextTrack === 'event') {
+      try {
+        incoming.currentTime = 0;
+      } catch {
+        // ignore if metadata not yet loaded
+      }
+    }
+
+    const fromOutVol = outgoing && !outgoing.paused ? outgoing.volume : 0;
+    const startInVol = incoming.paused ? 0 : incoming.volume;
+    incoming.volume = startInVol;
+    incoming.muted = false;
+
+    try {
+      await incoming.play();
+    } catch {
+      return;
+    }
+
+    if (seq !== fadeSeq || !isPlaying || activeTrack !== nextTrack) {
+      return;
+    }
+
+    const startTime = performance.now();
+    const tick = (now) => {
+      if (seq !== fadeSeq || !isPlaying) return;
+      const progress = Math.min(1, (now - startTime) / CROSSFADE_MS);
+      incoming.volume = startInVol + (TARGET_VOLUME - startInVol) * progress;
+      if (outgoing && !outgoing.paused) {
+        outgoing.volume = Math.max(0, fromOutVol * (1 - progress));
+      }
+      if (progress < 1) {
+        fadeRafId = requestAnimationFrame(tick);
+      } else {
+        fadeRafId = 0;
+        incoming.volume = TARGET_VOLUME;
+        if (outgoing && !outgoing.paused) {
+          outgoing.pause();
+          outgoing.volume = TARGET_VOLUME;
+        }
+      }
+    };
+
+    fadeRafId = requestAnimationFrame(tick);
+  };
+
   return {
     prime() {
-      if (audioEl) {
-        if (audioEl.paused) {
-          const prevMuted = audioEl.muted;
-          audioEl.muted = true;
-          const p = audioEl.play();
-          if (p && typeof p.then === 'function') {
-            p.then(() => {
-              audioEl.pause();
-              audioEl.currentTime = 0;
-              audioEl.muted = prevMuted;
-            }).catch(() => {
-              audioEl.muted = prevMuted;
-            });
-          } else {
-            audioEl.muted = prevMuted;
-          }
-        }
+      if (mainEl || eventEl) {
+        mainPrimed = primeElement(mainEl, mainPrimed);
+        eventPrimed = primeElement(eventEl, eventPrimed);
         return;
       }
       const Ctx = window.AudioContext || window.webkitAudioContext;
@@ -128,27 +236,77 @@ export function createWeddingAudioController() {
         audioCtx.resume().catch(() => {});
       }
     },
+    setTrack(nextTrack) {
+      const normalized = nextTrack === 'event' && eventEl ? 'event' : 'main';
+      if (normalized === activeTrack) return;
+      activeTrack = normalized;
+
+      if (!isPlaying) {
+        // Even while muted/paused, reset event track to 0:00 on entry so unmuting inside itinerary starts fresh
+        if (normalized === 'event' && eventEl) {
+          try {
+            eventEl.currentTime = 0;
+          } catch {
+            // ignore
+          }
+        }
+        return;
+      }
+
+      crossfadeTo(normalized);
+    },
     async play() {
-      if (audioEl) {
+      if (mainEl || eventEl) {
+        const target = getTargetElement();
+        if (!target) return false;
+        const other = target === eventEl ? mainEl : eventEl;
+        if (other && !other.paused) {
+          other.pause();
+          other.volume = TARGET_VOLUME;
+        }
+        // Prime the companion track during the user gesture so scroll-triggered switching works on mobile
+        if (target === mainEl) {
+          eventPrimed = primeElement(eventEl, eventPrimed);
+        } else {
+          mainPrimed = primeElement(mainEl, mainPrimed);
+        }
+        target.muted = false;
+        target.volume = TARGET_VOLUME;
         try {
-          await audioEl.play();
+          await target.play();
+          isPlaying = true;
           return true;
         } catch {
           return false;
         }
       }
-      return await startSynth();
+      const ok = await startSynth();
+      if (ok) isPlaying = true;
+      return ok;
     },
     pause() {
-      if (audioEl) {
-        audioEl.pause();
+      isPlaying = false;
+      cancelFade();
+      if (mainEl) {
+        mainEl.pause();
+        mainEl.volume = TARGET_VOLUME;
+      }
+      if (eventEl) {
+        eventEl.pause();
+        eventEl.volume = TARGET_VOLUME;
       }
       stopSynth();
     },
     destroy() {
-      if (audioEl) {
-        audioEl.pause();
-        audioEl = null;
+      isPlaying = false;
+      cancelFade();
+      if (mainEl) {
+        mainEl.pause();
+        mainEl = null;
+      }
+      if (eventEl) {
+        eventEl.pause();
+        eventEl = null;
       }
       stopSynth();
       if (audioCtx) {

@@ -17,7 +17,8 @@ Edit `guests.json` in the project root.
   - `day1-haldi.mp4` (or `.webm` / `.mov`) — Day 1: Manglik Prasang & Haldi Carnival
   - `day2-wedding.mp4` (or `.webm` / `.mov`) — Day 2: Shubh Vivah & Hast Melap
 - **Background Music (`assets/audio/`)**:
-  - Drop any `.mp3`, `.m4a`, `.ogg`, or `.wav` file into `assets/audio/` to replace the built-in Raag Bhupali synth.
+  - `wedding-music.mp3` — Main background music (Guest Gate, Welcome, Hero, Blessings, RSVP).
+  - `event-music.mp3` — Itinerary background music (crossfades in from `0:00` while viewing the Wedding Itinerary section).
 
 ## 4. Sacred Icons & Website Tab Icon (`assets/icons/`)
 - `favicon.png` (or `.jpg`, `.jpeg`, `.webp`, `.svg`, `.ico`) — Custom browser tab icon (auto-detected; defaults to `sathiya.svg` until uploaded).

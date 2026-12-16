@@ -218,6 +218,49 @@ function AppContent() {
     };
   }, [phase]);
 
+  // Switch between wedding-music.mp3 and event-music.mp3 (restarted at 0:00) when entering/leaving Events Itinerary
+  // Works symmetrically when scrolling top-to-bottom or bottom-to-top
+  useEffect(() => {
+    if (initial.isHostVault || phase !== 'main' || typeof window === 'undefined') {
+      audioRef.current?.setTrack?.('main');
+      return undefined;
+    }
+
+    let rafId = 0;
+    const checkMusicZone = () => {
+      rafId = 0;
+      const scheduleEl = document.getElementById('schedule');
+      const day2El = document.getElementById('day-2');
+      const blessingsEl = document.getElementById('blessings');
+
+      if (!scheduleEl || !day2El) {
+        audioRef.current?.setTrack?.('main');
+        return;
+      }
+
+      const vh = window.innerHeight || 800;
+      const enteredItinerary = scheduleEl.getBoundingClientRect().top <= vh * 0.58;
+      const beforeItineraryEnd = day2El.getBoundingClientRect().bottom >= vh * 0.34;
+      const beforeBlessings = !blessingsEl || blessingsEl.getBoundingClientRect().top > vh * 0.62;
+
+      const inItinerary = enteredItinerary && beforeItineraryEnd && beforeBlessings;
+      audioRef.current?.setTrack?.(inItinerary ? 'event' : 'main');
+    };
+
+    const scheduleCheck = () => {
+      if (!rafId) rafId = requestAnimationFrame(checkMusicZone);
+    };
+
+    checkMusicZone();
+    window.addEventListener('scroll', scheduleCheck, { passive: true });
+    window.addEventListener('resize', scheduleCheck, { passive: true });
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', scheduleCheck);
+      window.removeEventListener('resize', scheduleCheck);
+    };
+  }, [initial.isHostVault, phase]);
+
   const prepareAudio = useCallback(() => {
     if (!userMutedRef.current && !musicPlayingRef.current) {
       audioRef.current?.prime();
