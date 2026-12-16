@@ -14,9 +14,8 @@ Edit `guests.json` in the project root.
 ## 3. Videos & Audio (`assets/videos/` & `assets/audio/`)
 - `assets/videos/bride&groom_namaste.mp4` — Played with transparent exterior background in the Curtain Reveal overlay.
 - **Per-Day Event Videos** (drop these filenames in `assets/videos/` and they automatically activate inside each day's card):
-  - `day1-mehendi.mp4` (or `.webm` / `.mov`) — Day 1: Mehendi & Vivah Khel
-  - `day2-haldi.mp4` (or `.webm` / `.mov`) — Day 2: Manglik Prasang & Haldi Carnival
-  - `day3-wedding.mp4` (or `.webm` / `.mov`) — Day 3: Shubh Vivah & Hast Melap
+  - `day1-haldi.mp4` (or `.webm` / `.mov`) — Day 1: Manglik Prasang & Haldi Carnival
+  - `day2-wedding.mp4` (or `.webm` / `.mov`) — Day 2: Shubh Vivah & Hast Melap
 - **Background Music (`assets/audio/`)**:
   - Drop any `.mp3`, `.m4a`, `.ogg`, or `.wav` file into `assets/audio/` to replace the built-in Raag Bhupali synth.
 

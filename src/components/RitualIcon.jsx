@@ -1,6 +1,5 @@
 import React from 'react';
 import {
-  Flower2,
   Flame,
   Gift,
   HeartHandshake,
@@ -12,8 +11,6 @@ import {
 
 export default function RitualIcon({ type, className = 'w-5 h-5' }) {
   switch (type) {
-    case 'mehendi':
-      return <Flower2 className={className} aria-hidden="true" />;
     case 'dinner':
       return <Utensils className={className} aria-hidden="true" />;
     case 'ganesh':

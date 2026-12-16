@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
 import { ArrowRight, Sparkles } from 'lucide-react';
 import coupleNamasteVideo from '../../assets/videos/bride&groom_namaste.mp4';
@@ -313,6 +313,10 @@ export default function CurtainWelcomeOverlay({ guest, onComplete }) {
     if (!exiting) setExiting(true);
   };
 
+  const handleVideoFallback = useCallback(() => {
+    setVideoFailed(true);
+  }, []);
+
   return (
     <motion.div
       role="dialog"
@@ -388,7 +392,7 @@ export default function CurtainWelcomeOverlay({ guest, onComplete }) {
               {!videoFailed ? (
                 <TransparentNamasteVideo
                   src={coupleNamasteVideo}
-                  onFallback={() => setVideoFailed(true)}
+                  onFallback={handleVideoFallback}
                 />
               ) : (
                 <div className="flex items-end justify-center gap-3 w-full h-full px-2 pt-2">

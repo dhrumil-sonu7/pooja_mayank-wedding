@@ -122,7 +122,7 @@ export default function Petals({ active = true, trackItinerary = false }) {
     });
   }, []);
 
-  // Detect when viewport is inside Chapter I (Mehendi & Vivah Khel) through Chapter III (Grand Finale)
+  // Detect when viewport is inside Chapter I (Sacred Rituals & Haldi) through Chapter II (Grand Finale)
   useEffect(() => {
     if (!trackItinerary || typeof window === 'undefined') {
       setInItinerary(false);
@@ -133,19 +133,19 @@ export default function Petals({ active = true, trackItinerary = false }) {
     const checkZone = () => {
       rafId = 0;
       const day1 = document.getElementById('day-1');
-      const day3 = document.getElementById('day-3');
+      const day2 = document.getElementById('day-2');
       const blessings = document.getElementById('blessings');
-      if (!day1 || !day3) {
+      if (!day1 || !day2) {
         setInItinerary(false);
         return;
       }
 
       const vh = window.innerHeight || 800;
       const enteredDay1 = day1.getBoundingClientRect().top <= vh * 0.62;
-      const beforeDay3End = day3.getBoundingClientRect().bottom >= vh * 0.32;
+      const beforeDay2End = day2.getBoundingClientRect().bottom >= vh * 0.32;
       const beforeBlessings = !blessings || blessings.getBoundingClientRect().top > vh * 0.65;
 
-      setInItinerary(enteredDay1 && beforeDay3End && beforeBlessings);
+      setInItinerary(enteredDay1 && beforeDay2End && beforeBlessings);
     };
 
     const scheduleCheck = () => {
@@ -162,7 +162,7 @@ export default function Petals({ active = true, trackItinerary = false }) {
     };
   }, [trackItinerary]);
 
-  // Smoothly slow petal speed (without resetting positions!) during Chapter I–III; hearts stay normal speed
+  // Smoothly slow petal speed (without resetting positions!) during Chapter I–II; hearts stay normal speed
   useEffect(() => {
     const root = containerRef.current;
     if (!root) return;

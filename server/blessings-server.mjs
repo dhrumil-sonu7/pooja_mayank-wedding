@@ -28,14 +28,70 @@ const apiMiddleware = createBlessingsMiddleware(rootDir);
 const server = http.createServer((req, res) => {
   apiMiddleware(req, res, () => {
     const reqUrl = new URL(req.url || '/', 'http://localhost');
-    let filePath = path.join(distDir, reqUrl.pathname === '/' ? 'index.html' : reqUrl.pathname);
+    let decodedPath = '/';
+    try {
+      decodedPath = decodeURIComponent(reqUrl.pathname);
+    } catch {
+      decodedPath = reqUrl.pathname;
+    }
+
+    const relPath = decodedPath === '/' ? 'index.html' : decodedPath.replace(/^\/+/, '');
+    let filePath = path.resolve(distDir, relPath);
 
     if (!filePath.startsWith(distDir) || !fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
       filePath = path.join(distDir, 'index.html');
     }
 
+    const stat = fs.statSync(filePath);
     const ext = path.extname(filePath).toLowerCase();
-    res.setHeader('Content-Type', MIME_TYPES[ext] || 'application/octet-stream');
+    const mime = MIME_TYPES[ext] || 'application/octet-stream';
+
+    res.setHeader('Content-Type', mime);
+    res.setHeader('Accept-Ranges', 'bytes');
+
+    if (req.method === 'HEAD') {
+      res.statusCode = 200;
+      res.setHeader('Content-Length', stat.size);
+      res.end();
+      return;
+    }
+
+    const range = req.headers.range;
+    if (range) {
+      const match = /^bytes=(\d*)-(\d*)$/.exec(range.trim());
+      if (!match) {
+        res.statusCode = 416;
+        res.setHeader('Content-Range', `bytes */${stat.size}`);
+        res.end();
+        return;
+      }
+
+      let start = match[1] ? parseInt(match[1], 10) : 0;
+      let end = match[2] ? parseInt(match[2], 10) : stat.size - 1;
+
+      if (!match[1] && match[2]) {
+        const suffixLen = parseInt(match[2], 10);
+        start = Math.max(0, stat.size - suffixLen);
+        end = stat.size - 1;
+      }
+
+      if (Number.isNaN(start) || Number.isNaN(end) || start > end || start >= stat.size) {
+        res.statusCode = 416;
+        res.setHeader('Content-Range', `bytes */${stat.size}`);
+        res.end();
+        return;
+      }
+
+      end = Math.min(end, stat.size - 1);
+      res.statusCode = 206;
+      res.setHeader('Content-Range', `bytes ${start}-${end}/${stat.size}`);
+      res.setHeader('Content-Length', end - start + 1);
+      fs.createReadStream(filePath, { start, end }).pipe(res);
+      return;
+    }
+
+    res.statusCode = 200;
+    res.setHeader('Content-Length', stat.size);
     fs.createReadStream(filePath).pipe(res);
   });
 });

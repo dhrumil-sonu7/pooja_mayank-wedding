@@ -351,7 +351,7 @@ export default function BlessingsSection({ guest, onBeforeMediaRecord, onAfterMe
           }
           className="relative rounded-[30px] bg-[#FFFDF8] bg-card-silk royal-card-shadow overflow-hidden border border-[#C89B3C]/65"
         >
-          {/* Chapter IV Banner */}
+          {/* Chapter III Banner */}
           <div className="relative bg-gradient-to-r from-[#5C1020] via-[#7A162A] to-[#5C1020] px-5 py-5 sm:px-8 sm:py-6 text-center border-b-2 border-[#E8C97A]/85">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-white/12 px-3.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#F4D88A] border border-[#E8C97A]/45">
               <Sparkles className="w-3 h-3" aria-hidden="true" />

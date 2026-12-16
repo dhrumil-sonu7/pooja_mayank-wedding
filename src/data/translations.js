@@ -13,7 +13,7 @@ export const TRANSLATIONS = {
       brideShort: 'Pooja',
       joiner: '&',
       groomShort: 'Mayank',
-      datePlace: '13th – 15th February 2027 · Vadodara',
+      datePlace: '14th – 15th February 2027 · Vadodara',
       inputLabel: 'Enter Your Personalized Invite Code',
       placeholder: '',
       hint: 'All invite codes are strictly lowercase.',
@@ -46,7 +46,7 @@ export const TRANSLATIONS = {
       groomParents: 'Son of Mrs. Swati & Mr. Parimal Chokshi',
       coupleCaptionTitle: 'Pooja & Mayank',
       coupleCaptionSub: 'Two Hearts · One Forever',
-      datesBadge: '13th – 15th February 2027',
+      datesBadge: '14th – 15th February 2027',
       cityBadge: 'Vadodara, Gujarat',
       countdownLive: 'Live Countdown to Hast Melap',
       countdownStarted: 'The Shubh Vivah Celebrations Have Begun!',
@@ -56,12 +56,12 @@ export const TRANSLATIONS = {
       secs: 'Secs',
       shareBlessingsBtn: 'Share Your Blessings',
       shareBlessingsHint: 'Leave a voice note, video wish, or written blessing below',
-      scrollPrompt: 'Scroll for 3-Day Celebrations',
+      scrollPrompt: 'Scroll for 2-Day Celebrations',
     },
     schedule: {
       eyebrow: 'Wedding Itinerary',
-      heading: 'Three Days of Joy',
-      subheading: 'Scroll through each chapter · 13th – 15th Feb 2027',
+      heading: 'Two Days of Joy',
+      subheading: 'Scroll through each chapter · 14th – 15th Feb 2027',
       venueLabel: 'Venue',
       dayLabelPrefix: 'Day',
       getDirections: 'Get Directions',
@@ -73,8 +73,7 @@ export const TRANSLATIONS = {
       videoDropPrefix: 'Celebration video spot ready — add',
       videoDropSuffix: 'to auto-play here.',
       connectors: {
-        toDay2: 'Day 2 · Haldi & Rituals',
-        toDay3: 'Day 3 · Shubh Vivah',
+        toDay2: 'Day 2 · Shubh Vivah',
         toBlessings: 'Shower Your Blessings',
         toRsvp: 'Warm Regards & RSVP',
       },
@@ -82,38 +81,13 @@ export const TRANSLATIONS = {
         hero: 'Invite',
         'day-1': 'Day 1',
         'day-2': 'Day 2',
-        'day-3': 'Day 3',
         blessings: 'Blessings',
         rsvp: 'RSVP',
       },
       days: {
         'day-1': {
           dayLabel: 'Day 1',
-          chapterLabel: 'Chapter I · Mehendi & Vivah Khel',
-          fullDate: 'Saturday, 13th February 2027',
-          title: 'Manglik Prasang',
-          subtitle: 'Mehendi & Vivah Khel',
-          vibe: 'With hearts full of joy, we invite you and your family to an evening where mehendi colours our hands, traditional vivah khel brings us together and laughter lights up every heart, as our wedding festivities begin.',
-          venueName: 'Dabhoi Dashalad Bhavan',
-          venueAddress:
-            'Waghodia - Ajwa Ring Rd, Jalaram Nagar, Madhavpura, Vadodara, Gujarat - 390019',
-          videoTitle: 'Mehendi & Vivah Khel Highlight Reel',
-          events: {
-            'vivah-khel-mehendi': {
-              name: 'Vivah Khel & Mehendi',
-              time: '4:00 PM',
-              note: 'Henna artistry, traditional games & joyful beginnings',
-            },
-            'day1-dinner': {
-              name: 'Followed by Dinner',
-              time: '7:30 PM onwards',
-              note: 'Traditional festive Gujarati feast',
-            },
-          },
-        },
-        'day-2': {
-          dayLabel: 'Day 2',
-          chapterLabel: 'Chapter II · Sacred Rituals & Haldi',
+          chapterLabel: 'Chapter I · Sacred Rituals & Haldi',
           fullDate: 'Sunday, 14th February 2027',
           title: 'Manglik Prasang',
           subtitle: 'Sacred Rituals & Haldi Carnival',
@@ -148,16 +122,16 @@ export const TRANSLATIONS = {
               time: '6:00 PM',
               note: 'Turmeric glow, marigold showers & celebration',
             },
-            'day2-dinner': {
+            'day1-dinner': {
               name: 'Followed by Dinner',
               time: '8:00 PM onwards',
               note: 'Royal celebratory dinner with family & friends',
             },
           },
         },
-        'day-3': {
-          dayLabel: 'Day 3',
-          chapterLabel: 'Chapter III · Grand Finale · Shubh Vivah',
+        'day-2': {
+          dayLabel: 'Day 2',
+          chapterLabel: 'Chapter II · Grand Finale · Shubh Vivah',
           fullDate: 'Monday, 15th February 2027',
           title: 'Shubh Vivah',
           subtitle: 'Hast Melap & Wedding Feast',
@@ -172,7 +146,7 @@ export const TRANSLATIONS = {
               time: '6:30 PM',
               note: 'Sacred joining of hands under the wedding mandap',
             },
-            'day3-dinner': {
+            'day2-dinner': {
               name: 'Followed by Dinner',
               time: '7:30 PM onwards',
               note: 'Grand wedding reception banquet',
@@ -182,7 +156,7 @@ export const TRANSLATIONS = {
       },
     },
     blessings: {
-      chapter: 'Chapter IV · Blessings & Wishes',
+      chapter: 'Chapter III · Blessings & Wishes',
       heading: 'Shower Your Blessings',
       subheading: 'Leave a heartfelt voice note, live video wish, or written blessing for Pooja & Mayank',
       tabs: {
@@ -250,7 +224,7 @@ export const TRANSLATIONS = {
       whatsappBtn: 'Confirm RSVP on WhatsApp',
       callBtn: 'Call Dhrumil',
       coupleFooter: 'Pooja & Mayank',
-      dateCityFooter: '13–15 February 2027 · Vadodara',
+      dateCityFooter: '14–15 February 2027 · Vadodara',
       backToTop: 'Back to Top',
       whatsappMessage: (guestNames) =>
         `Namaste Dhrumil! Warmest congratulations on Pooja & Mayank's Shubh Vivah. Confirming RSVP from ${guestNames} — we look forward to blessing the couple and celebrating together!`,
@@ -271,7 +245,7 @@ export const TRANSLATIONS = {
       brideShort: 'પૂજા',
       joiner: 'અને',
       groomShort: 'મયંક',
-      datePlace: '૧૩ – ૧૫ ફેબ્રુઆરી ૨૦૨૭ · વડોદરા',
+      datePlace: '૧૪ – ૧૫ ફેબ્રુઆરી ૨૦૨૭ · વડોદરા',
       inputLabel: 'આપનો પર્સનલાઇઝ્ડ ઇન્વાઇટ કોડ દાખલ કરો',
       placeholder: '',
       hint: 'બધા ઇન્વાઇટ કોડ ફક્ત નાના અંગ્રેજી અક્ષરોમાં (lowercase) છે.',
@@ -304,7 +278,7 @@ export const TRANSLATIONS = {
       groomParents: 'સુપુત્ર: શ્રીમતી સ્વાતિબેન અને શ્રી પરિમલભાઈ ચોકસી',
       coupleCaptionTitle: 'પૂજા અને મયંક',
       coupleCaptionSub: 'બે હૃદય · એક સુંદર સફર',
-      datesBadge: '૧૩ – ૧૫ ફેબ્રુઆરી ૨૦૨૭',
+      datesBadge: '૧૪ – ૧૫ ફેબ્રુઆરી ૨૦૨૭',
       cityBadge: 'વડોદરા, ગુજરાત',
       countdownLive: 'હસ્ત મેળાપ સુધીનું લાઇવ કાઉન્ટડાઉન',
       countdownStarted: 'શુભ વિવાહ ઉત્સવનો આરંભ થઈ ગયો છે!',
@@ -314,12 +288,12 @@ export const TRANSLATIONS = {
       secs: 'સેકન્ડ',
       shareBlessingsBtn: 'આપના આશીર્વાદ મોકલો',
       shareBlessingsHint: 'નીચે વોઇસ નોટ, વિડિયો શુભેચ્છા અથવા લેખિત આશીર્વાદ મોકલો',
-      scrollPrompt: '૩ દિવસના પ્રસંગો જોવા નીચે સ્ક્રોલ કરો',
+      scrollPrompt: '૨ દિવસના પ્રસંગો જોવા નીચે સ્ક્રોલ કરો',
     },
     schedule: {
       eyebrow: 'લગ્ન કાર્યક્રમ',
-      heading: 'આનંદના ત્રણ દિવસો',
-      subheading: 'દરેક શુભ પ્રસંગ જોવા નીચે સ્ક્રોલ કરો · ૧૩ – ૧૫ ફેબ્રુઆરી ૨૦૨૭',
+      heading: 'આનંદના બે દિવસો',
+      subheading: 'દરેક શુભ પ્રસંગ જોવા નીચે સ્ક્રોલ કરો · ૧૪ – ૧૫ ફેબ્રુઆરી ૨૦૨૭',
       venueLabel: 'સ્થળ',
       dayLabelPrefix: 'દિવસ',
       getDirections: 'રસ્તો જુઓ (Directions)',
@@ -331,8 +305,7 @@ export const TRANSLATIONS = {
       videoDropPrefix: 'ઉજવણી વિડિયો માટે જગ્યા તૈયાર છે —',
       videoDropSuffix: 'અહીં ઉમેરો.',
       connectors: {
-        toDay2: 'દિવસ ૨ · હલ્દી અને મંગલ વિધિ',
-        toDay3: 'દિવસ ૩ · શુભ વિવાહ',
+        toDay2: 'દિવસ ૨ · શુભ વિવાહ',
         toBlessings: 'આપના આશીર્વાદ આપો',
         toRsvp: 'હાર્દિક આભાર અને RSVP',
       },
@@ -340,38 +313,13 @@ export const TRANSLATIONS = {
         hero: 'નિમંત્રણ',
         'day-1': 'દિવસ ૧',
         'day-2': 'દિવસ ૨',
-        'day-3': 'દિવસ ૩',
         blessings: 'આશીર્વાદ',
         rsvp: 'RSVP',
       },
       days: {
         'day-1': {
           dayLabel: 'દિવસ ૧',
-          chapterLabel: 'અધ્યાય ૧ · મહેંદી અને વિવાહ ખેલ',
-          fullDate: 'શનિવાર, ૧૩ ફેબ્રુઆરી ૨૦૨૭',
-          title: 'માંગલિક પ્રસંગ',
-          subtitle: 'મહેંદી અને વિવાહ ખેલ',
-          vibe: 'હૈયાના અનહદ ઉમંગ સાથે, અમે આપને અને આપના પરિવારને એવી સુંદર સાંજે આમંત્રિત કરીએ છીએ જ્યાં મહેંદીનો રંગ હાથમાં સજે, વિવાહ ખેલનો આનંદ છલકાય અને ખુશીઓથી લગ્નોત્સવનો આરંભ થાય.',
-          venueName: 'ડભોઇ દશાલાડ ભવન',
-          venueAddress:
-            'વાઘોડિયા - આજવા રિંગ રોડ, જલારામ નગર, માધવપુરા, વડોદરા, ગુજરાત - ૩૯૦૦૧૯',
-          videoTitle: 'મહેંદી અને વિવાહ ખેલની ઝલક',
-          events: {
-            'vivah-khel-mehendi': {
-              name: 'વિવાહ ખેલ અને મહેંદી',
-              time: 'સાંજે 4:00 PM',
-              note: 'મહેંદીની સુંદરતા, પરંપરાગત વિવાહ ખેલ અને આનંદમય શુભારંભ',
-            },
-            'day1-dinner': {
-              name: 'ત્યારબાદ ભોજન સમારંભ',
-              time: 'સાંજે 7:30 PM થી',
-              note: 'પરંપરાગત ગુજરાતી મિષ્ટાન્ન ભોજન',
-            },
-          },
-        },
-        'day-2': {
-          dayLabel: 'દિવસ ૨',
-          chapterLabel: 'અધ્યાય ૨ · પવિત્ર વિધિ અને હલ્દી',
+          chapterLabel: 'અધ્યાય ૧ · પવિત્ર વિધિ અને હલ્દી',
           fullDate: 'રવિવાર, ૧૪ ફેબ્રુઆરી ૨૦૨૭',
           title: 'માંગલિક પ્રસંગ',
           subtitle: 'પવિત્ર વિધિ અને હલ્દી કાર્નિવલ',
@@ -406,16 +354,16 @@ export const TRANSLATIONS = {
               time: 'સાંજે 6:00 PM',
               note: 'પીઠીની સુગંધ, ગલગોટાના ફૂલો અને આનંદોત્સવ',
             },
-            'day2-dinner': {
+            'day1-dinner': {
               name: 'ત્યારબાદ ભોજન સમારંભ',
               time: 'રાત્રે 8:00 PM થી',
               note: 'પરિવાર અને સ્નેહીજનો સાથે શાહી ભોજન',
             },
           },
         },
-        'day-3': {
-          dayLabel: 'દિવસ ૩',
-          chapterLabel: 'અધ્યાય ૩ · મુખ્ય લગ્નોત્સવ · શુભ વિવાહ',
+        'day-2': {
+          dayLabel: 'દિવસ ૨',
+          chapterLabel: 'અધ્યાય ૨ · મુખ્ય લગ્નોત્સવ · શુભ વિવાહ',
           fullDate: 'સોમવાર, ૧૫ ફેબ્રુઆરી ૨૦૨૭',
           title: 'શુભ વિવાહ',
           subtitle: 'હસ્ત મેળાપ અને લગ્ન ભોજન સમારંભ',
@@ -430,7 +378,7 @@ export const TRANSLATIONS = {
               time: 'સાંજે 6:30 PM',
               note: 'માંડવે પવિત્ર મંત્રોચ્ચાર સાથે શુભ હસ્ત મેળાપ',
             },
-            'day3-dinner': {
+            'day2-dinner': {
               name: 'ત્યારબાદ ભોજન સમારંભ',
               time: 'સાંજે 7:30 PM થી',
               note: 'ભવ્ય લગ્ન સ્વાગત ભોજન સમારંભ',
@@ -440,7 +388,7 @@ export const TRANSLATIONS = {
       },
     },
     blessings: {
-      chapter: 'અધ્યાય ૪ · આશીર્વાદ અને શુભેચ્છા',
+      chapter: 'અધ્યાય ૩ · આશીર્વાદ અને શુભેચ્છા',
       heading: 'આપના આશીર્વાદ વરસાવો',
       subheading: 'પૂજા અને મયંક માટે હૃદયપૂર્વકની વોઇસ નોટ, લાઇવ વિડિયો શુભેચ્છા અથવા લેખિત સંદેશ મોકલો',
       tabs: {
@@ -509,7 +457,7 @@ export const TRANSLATIONS = {
       whatsappBtn: 'WhatsApp પર RSVP કન્ફર્મ કરો',
       callBtn: 'ધ્રુમિલને કોલ કરો',
       coupleFooter: 'પૂજા અને મયંક',
-      dateCityFooter: '૧૩–૧૫ ફેબ્રુઆરી ૨૦૨૭ · વડોદરા',
+      dateCityFooter: '૧૪–૧૫ ફેબ્રુઆરી ૨૦૨૭ · વડોદરા',
       backToTop: 'ઉપર જાઓ',
       whatsappMessage: (guestNames) =>
         `નમસ્તે ધ્રુમિલ! પૂજા અને મયંકના શુભ વિવાહની હાર્દિક શુભેચ્છાઓ. ${guestNames} તરફથી RSVP કન્ફર્મ કરીએ છીએ — ઉત્સવમાં સાથે જોડાવા અમે આતુર છીએ!`,
@@ -530,7 +478,7 @@ export const TRANSLATIONS = {
       brideShort: 'पूजा',
       joiner: 'एवं',
       groomShort: 'मयंक',
-      datePlace: '13 – 15 फरवरी 2027 · वडोदरा',
+      datePlace: '14 – 15 फरवरी 2027 · वडोदरा',
       inputLabel: 'अपना पर्सनलाइज़्ड इनवाइट कोड दर्ज करें',
       placeholder: '',
       hint: 'सभी इनवाइट कोड केवल छोटे अंग्रेजी अक्षरों (lowercase) में हैं।',
@@ -563,7 +511,7 @@ export const TRANSLATIONS = {
       groomParents: 'सुपुत्र: श्रीमती स्वाति एवं श्री परिमल चोकसी',
       coupleCaptionTitle: 'पूजा और मयंक',
       coupleCaptionSub: 'दो दिल · एक अटूट बंधन',
-      datesBadge: '13 – 15 फरवरी 2027',
+      datesBadge: '14 – 15 फरवरी 2027',
       cityBadge: 'वडोदरा, गुजरात',
       countdownLive: 'हस्त मिलाप तक लाइव काउंटडाउन',
       countdownStarted: 'शुभ विवाह उत्सव प्रारंभ हो चुका है!',
@@ -573,12 +521,12 @@ export const TRANSLATIONS = {
       secs: 'सेकंड',
       shareBlessingsBtn: 'अपने आशीर्वाद भेजें',
       shareBlessingsHint: 'नीचे वॉइस नोट, वीडियो शुभकामना या लिखित आशीर्वाद साझा करें',
-      scrollPrompt: '3-दिवसीय उत्सव देखने के लिए नीचे स्क्रॉल करें',
+      scrollPrompt: '2-दिवसीय उत्सव देखने के लिए नीचे स्क्रॉल करें',
     },
     schedule: {
       eyebrow: 'विवाह कार्यक्रम',
-      heading: 'उल्लास के तीन दिन',
-      subheading: 'हर शुभ अध्याय देखने के लिए स्क्रॉल करें · 13 – 15 फरवरी 2027',
+      heading: 'उल्लास के दो दिन',
+      subheading: 'हर शुभ अध्याय देखने के लिए स्क्रॉल करें · 14 – 15 फरवरी 2027',
       venueLabel: 'स्थल',
       dayLabelPrefix: 'दिन',
       getDirections: 'दिशा-निर्देश (Maps)',
@@ -590,8 +538,7 @@ export const TRANSLATIONS = {
       videoDropPrefix: 'उत्सव वीडियो के लिए स्थान तैयार है —',
       videoDropSuffix: 'यहाँ जोड़ें।',
       connectors: {
-        toDay2: 'दिन 2 · हल्दी और मांगलिक रस्में',
-        toDay3: 'दिन 3 · शुभ विवाह',
+        toDay2: 'दिन 2 · शुभ विवाह',
         toBlessings: 'अपना आशीर्वाद दें',
         toRsvp: 'सादर धन्यवाद एवं RSVP',
       },
@@ -599,38 +546,13 @@ export const TRANSLATIONS = {
         hero: 'निमंत्रण',
         'day-1': 'दिन 1',
         'day-2': 'दिन 2',
-        'day-3': 'दिन 3',
         blessings: 'आशीर्वाद',
         rsvp: 'RSVP',
       },
       days: {
         'day-1': {
           dayLabel: 'दिन 1',
-          chapterLabel: 'अध्याय 1 · मेहंदी एवं विवाह खेल',
-          fullDate: 'शनिवार, 13 फरवरी 2027',
-          title: 'मांगलिक प्रसंग',
-          subtitle: 'मेहंदी एवं विवाह खेल',
-          vibe: 'हृदय की अपार प्रसन्नता के साथ, हम आपको और आपके परिवार को उस मधुर संध्या में आमंत्रित करते हैं जहाँ हाथों पर मेहंदी सजेगी, विवाह खेलों की रौनक छाएगी और खुशियों संग विवाह उत्सव का शुभारंभ होगा।',
-          venueName: 'डभोई दशालाड भवन',
-          venueAddress:
-            'वाघोडिया - आजवा रिंग रोड, जलाराम नगर, माधवपुरा, वडोदरा, गुजरात - 390019',
-          videoTitle: 'मेहंदी एवं विवाह खेल की झलक',
-          events: {
-            'vivah-khel-mehendi': {
-              name: 'विवाह खेल एवं मेहंदी',
-              time: 'शाम 4:00 PM',
-              note: 'मेहंदी की रंगत, पारंपरिक विवाह खेल और आनंदमयी शुरुआत',
-            },
-            'day1-dinner': {
-              name: 'तत्पश्चात स्नेह भोज',
-              time: 'शाम 7:30 PM से',
-              note: 'पारंपरिक उत्सव गुजराती भोज',
-            },
-          },
-        },
-        'day-2': {
-          dayLabel: 'दिन 2',
-          chapterLabel: 'अध्याय 2 · पावन रस्में एवं हल्दी',
+          chapterLabel: 'अध्याय 1 · पावन रस्में एवं हल्दी',
           fullDate: 'रविवार, 14 फरवरी 2027',
           title: 'मांगलिक प्रसंग',
           subtitle: 'पावन अनुष्ठान एवं हल्दी कार्निवल',
@@ -665,16 +587,16 @@ export const TRANSLATIONS = {
               time: 'शाम 6:00 PM',
               note: 'हल्दी की महक, गेंदे के फूलों की वर्षा एवं उत्सव',
             },
-            'day2-dinner': {
+            'day1-dinner': {
               name: 'तत्पश्चात स्नेह भोज',
               time: 'रात 8:00 PM से',
               note: 'परिवार और मित्रों के साथ शाही रात्रिभोज',
             },
           },
         },
-        'day-3': {
-          dayLabel: 'दिन 3',
-          chapterLabel: 'अध्याय 3 · भव्य समापन · शुभ विवाह',
+        'day-2': {
+          dayLabel: 'दिन 2',
+          chapterLabel: 'अध्याय 2 · भव्य समापन · शुभ विवाह',
           fullDate: 'सोमवार, 15 फरवरी 2027',
           title: 'शुभ विवाह',
           subtitle: 'हस्त मिलाप एवं विवाह प्रीतिभोज',
@@ -689,7 +611,7 @@ export const TRANSLATIONS = {
               time: 'शाम 6:30 PM',
               note: 'पावन मंडप में वैदिक मंत्रोच्चार के साथ शुभ हस्त मिलाप',
             },
-            'day3-dinner': {
+            'day2-dinner': {
               name: 'तत्पश्चात प्रीतिभोज',
               time: 'शाम 7:30 PM से',
               note: 'भव्य विवाह स्वागत भोज',
@@ -699,7 +621,7 @@ export const TRANSLATIONS = {
       },
     },
     blessings: {
-      chapter: 'अध्याय 4 · आशीर्वाद एवं शुभकामनाएँ',
+      chapter: 'अध्याय 3 · आशीर्वाद एवं शुभकामनाएँ',
       heading: 'अपने आशीर्वाद बरसाएँ',
       subheading: 'पूजा और मयंक के लिए हृदय से वॉइस नोट, लाइव वीडियो शुभकामना या लिखित संदेश भेजें',
       tabs: {
@@ -768,7 +690,7 @@ export const TRANSLATIONS = {
       whatsappBtn: 'WhatsApp पर RSVP कन्फर्म करें',
       callBtn: 'ध्रुमिल को कॉल करें',
       coupleFooter: 'पूजा और मयंक',
-      dateCityFooter: '13–15 फरवरी 2027 · वडोदरा',
+      dateCityFooter: '14–15 फरवरी 2027 · वडोदरा',
       backToTop: 'ऊपर जाएँ',
       whatsappMessage: (guestNames) =>
         `नमस्ते ध्रुमिल! पूजा और मयंक के शुभ विवाह की हार्दिक शुभकामनाएँ। ${guestNames} की ओर से RSVP कन्फर्म कर रहे हैं — उत्सव में शामिल होने के लिए हम उत्सुक हैं!`,
