@@ -94,7 +94,7 @@ export const WEDDING_DAYS = [
         name: 'Followed by Dinner',
         time: '7:30 PM onwards',
         icon: 'dinner',
-        note: 'Grand wedding reception banquet',
+        note: 'Grand wedding feast banquet',
       },
     ],
     calendar: {
